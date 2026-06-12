@@ -1,442 +1,197 @@
 <!-- Paylabs Odoo Ecommerce Plugin Description Page -->
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
-
-    :root {
-        --paylabs-blue: #286E8F;
-        --paylabs-teal: #1A9EBC;
-        --paylabs-light: #F4F7F9;
-        --paylabs-dark: #1E293B;
-        --paylabs-text: #475569;
-        --paylabs-white: #FFFFFF;
-        --paylabs-border: #E2E8F0;
-        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-        --radius-sm: 8px;
-        --radius-md: 12px;
-        --radius-lg: 20px;
-        --transition-all: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* Base Styling Reset & Typography */
-    .paylabs-container {
-        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        color: var(--paylabs-text);
-        line-height: 1.6;
-        background-color: var(--paylabs-white);
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 20px;
-    }
-
-    .paylabs-container h1, 
-    .paylabs-container h2, 
-    .paylabs-container h3, 
-    .paylabs-container h4 {
-        font-family: 'Outfit', sans-serif;
-        color: var(--paylabs-dark);
-        font-weight: 700;
-        margin-top: 0;
-    }
-
-    .paylabs-container a {
-        color: var(--paylabs-blue);
-        text-decoration: none;
-        transition: var(--transition-all);
-    }
-
-    .paylabs-container a:hover {
-        color: var(--paylabs-teal);
-    }
-
-    /* Slogan & Headers */
-    .paylabs-slogan-main {
-        font-size: 36px;
-        font-weight: 800;
-        text-align: center;
-        background: linear-gradient(135deg, var(--paylabs-blue), var(--paylabs-teal));
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin-bottom: 15px;
-    }
-
-    .paylabs-subtitle-main {
-        font-size: 20px;
-        font-weight: 500;
-        text-align: center;
-        color: var(--paylabs-text);
-        max-width: 800px;
-        margin: 0 auto 40px auto;
-    }
-
-    .paylabs-section-title {
-        font-size: 28px;
-        text-align: center;
-        position: relative;
-        margin-bottom: 40px;
-        font-weight: 700;
-    }
-
-    .paylabs-section-title::after {
-        content: '';
-        position: absolute;
-        bottom: -10px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 60px;
-        height: 4px;
-        background: linear-gradient(90deg, var(--paylabs-blue), var(--paylabs-teal));
-        border-radius: 2px;
-    }
-
-    /* Grid Layouts */
-    .paylabs-grid-2 {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 30px;
-        margin-bottom: 50px;
-    }
-
-    .paylabs-grid-3 {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 24px;
-        margin-bottom: 50px;
-    }
-
-    .paylabs-grid-4 {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 20px;
-        margin-bottom: 50px;
-    }
-
-    /* Component Cards */
-    .paylabs-card {
-        background: var(--paylabs-white);
-        border: 1px solid var(--paylabs-border);
-        border-radius: var(--radius-md);
-        padding: 30px;
-        box-shadow: var(--shadow-sm);
-        transition: var(--transition-all);
-        text-align: center;
-    }
-
-    .paylabs-card:hover {
-        transform: translateY(-5px);
-        box-shadow: var(--shadow-lg);
-        border-color: var(--paylabs-teal);
-    }
-
-    .paylabs-icon-wrapper {
-        width: 70px;
-        height: 70px;
-        background: var(--paylabs-light);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 auto 20px auto;
-        color: var(--paylabs-blue);
-        font-size: 32px;
-        transition: var(--transition-all);
-    }
-
-    .paylabs-card:hover .paylabs-icon-wrapper {
-        background: var(--paylabs-blue);
-        color: var(--paylabs-white);
-        transform: scale(1.1);
-    }
-
-    /* Stat Badges */
-    .paylabs-stats {
-        background: var(--paylabs-light);
-        border-radius: var(--radius-lg);
-        padding: 30px;
-        margin-bottom: 50px;
-    }
-
-    .paylabs-stat-item h3 {
-        font-size: 32px;
-        font-weight: 800;
-        color: var(--paylabs-blue);
-        margin-bottom: 5px;
-    }
-
-    .paylabs-stat-item p {
-        font-weight: 500;
-        margin: 0;
-        font-size: 16px;
-    }
-
-    /* Buttons */
-    .paylabs-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 14px 28px;
-        font-size: 16px;
-        font-weight: 600;
-        border-radius: var(--radius-sm);
-        transition: var(--transition-all);
-        box-shadow: var(--shadow-md);
-        cursor: pointer;
-    }
-
-    .paylabs-btn-primary {
-        background: linear-gradient(135deg, var(--paylabs-blue), var(--paylabs-teal));
-        color: var(--paylabs-white) !important;
-        border: none;
-    }
-
-    .paylabs-btn-primary:hover {
-        opacity: 0.95;
-        transform: translateY(-2px);
-        box-shadow: var(--shadow-lg);
-    }
-
-    /* Timeline Installation */
-    .paylabs-steps {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-
-    .paylabs-step-item {
-        display: flex;
-        align-items: flex-start;
-        margin-bottom: 25px;
-        background: var(--paylabs-light);
-        padding: 20px;
-        border-radius: var(--radius-md);
-        border-left: 4px solid var(--paylabs-blue);
-        transition: var(--transition-all);
-    }
-
-    .paylabs-step-item:hover {
-        transform: translateX(5px);
-        background: var(--paylabs-white);
-        box-shadow: var(--shadow-md);
-    }
-
-    .paylabs-step-number {
-        width: 32px;
-        height: 32px;
-        background: var(--paylabs-blue);
-        color: var(--paylabs-white);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 700;
-        margin-right: 15px;
-        flex-shrink: 0;
-    }
-
-    .paylabs-step-content {
-        font-size: 16px;
-    }
-
-    .paylabs-step-content b {
-        color: var(--paylabs-dark);
-    }
-
-    /* Responsive Media Queries */
-    @media (max-width: 1024px) {
-        .paylabs-slogan-main {
-            font-size: 30px;
-        }
-        .paylabs-subtitle-main {
-            font-size: 18px;
-        }
-        .paylabs-grid-3 {
-            grid-template-columns: repeat(2, 1fr);
-        }
-        .paylabs-grid-4 {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
-
-    @media (max-width: 768px) {
-        .paylabs-container {
-            padding: 10px;
-        }
-        .paylabs-slogan-main {
-            font-size: 26px;
-        }
-        .paylabs-subtitle-main {
-            font-size: 16px;
-            margin-bottom: 30px;
-        }
-        .paylabs-section-title {
-            font-size: 22px;
-        }
-        .paylabs-grid-2,
-        .paylabs-grid-3,
-        .paylabs-grid-4 {
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-        .paylabs-step-item {
-            flex-direction: column;
-            align-items: flex-start;
-        }
-        .paylabs-step-number {
-            margin-right: 0;
-            margin-bottom: 10px;
-        }
-        .paylabs-stats {
-            padding: 20px 10px;
-        }
-        .paylabs-stat-item h3 {
-            font-size: 26px;
-        }
-    }
-</style>
-
-<div class="paylabs-container">
-    <!-- Header Hero Banner -->
-    <div style="margin-bottom: 40px;">
-        <img src="banner.png" alt="Paylabs Banner"
-            style="width: 100%; height: auto; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); transition: var(--transition-all);">
+<div class="container py-4" style="font-family: 'Montserrat', 'Segoe UI', Roboto, sans-serif; color: #475569; max-width: 1200px; margin: 0 auto; background-color: #FFFFFF;">
+    
+    <!-- Hero Banner Image -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <img src="banner.png" alt="Paylabs Banner" class="img-fluid w-100 shadow-sm"
+                style="border-radius: 12px; box-shadow: 0 4px 15px #e2e8f0;">
+        </div>
     </div>
 
-    <!-- Slogans & Introduction -->
-    <div style="text-align: center; margin-bottom: 50px;">
-        <h1 class="paylabs-slogan-main">Paylabs, All-in-One Payment Solutions</h1>
-        <p class="paylabs-subtitle-main">
-            Your Seamless, Trusted, and Fully Compliant Payment Gateway integration for Odoo Ecommerce. 
-            Supports **Odoo Online (SaaS)** and self-hosted environments.
-        </p>
+    <!-- Slogan & Intro text -->
+    <div class="row mb-5 text-center">
+        <div class="col-12">
+            <h1 style="font-size: 36px; font-weight: 800; color: #286E8F; margin-bottom: 15px;">
+                Paylabs, All-in-One Payment Solutions
+            </h1>
+            <p style="font-size: 18px; font-weight: 500; color: #475569; max-width: 800px; margin: 0 auto;">
+                Seamless, Trusted, and Fully Compliant Payment Gateway integration for Odoo Ecommerce. 
+                Supports <b>Odoo Online (SaaS)</b>, Odoo.sh, and On-Premise environments.
+            </p>
+        </div>
     </div>
 
     <!-- Stats Badges Grid -->
-    <div class="paylabs-stats">
-        <div class="paylabs-grid-3" style="margin-bottom: 0; text-align: center;">
-            <div class="paylabs-stat-item">
-                <h3>6,000+</h3>
-                <p>Merchants Trusted</p>
-            </div>
-            <div class="paylabs-stat-item">
-                <h3>300M+</h3>
-                <p>Transactions Processed</p>
-            </div>
-            <div class="paylabs-stat-item">
-                <h3>IDR 80T+</h3>
-                <p>Total Volume Managed</p>
-            </div>
+    <div class="row mb-5 p-4 rounded text-center" style="background-color: #F4F7F9; border-radius: 20px;">
+        <div class="col-12 col-md-4 mb-3 mb-md-0">
+            <h3 style="font-size: 32px; font-weight: 800; color: #286E8F; margin-bottom: 5px;">6,000+</h3>
+            <p style="font-weight: 600; color: #475569; margin: 0; font-size: 16px;">Merchants Trusted</p>
+        </div>
+        <div class="col-12 col-md-4 mb-3 mb-md-0">
+            <h3 style="font-size: 32px; font-weight: 800; color: #286E8F; margin-bottom: 5px;">300M+</h3>
+            <p style="font-weight: 600; color: #475569; margin: 0; font-size: 16px;">Transactions Processed</p>
+        </div>
+        <div class="col-12 col-md-4">
+            <h3 style="font-size: 32px; font-weight: 800; color: #286E8F; margin-bottom: 5px;">IDR 80T+</h3>
+            <p style="font-weight: 600; color: #475569; margin: 0; font-size: 16px;">Total Volume Managed</p>
         </div>
     </div>
 
     <!-- Payment Methods Grid -->
-    <div style="margin-bottom: 60px;">
-        <h2 class="paylabs-section-title">Support 50+ Payment Methods</h2>
-        <div class="paylabs-grid-4">
-            <div class="paylabs-card">
-                <div class="paylabs-icon-wrapper">
+    <div class="row mb-5">
+        <div class="col-12 text-center mb-4">
+            <h2 style="font-size: 28px; font-weight: 700; color: #1E293B;">Support 50+ Payment Methods</h2>
+            <div style="width: 60px; height: 4px; background: #286E8F; border-radius: 2px; margin: 12px auto 0 auto;"></div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-3 mb-4">
+            <div class="h-100 p-4 border rounded text-center shadow-sm" style="border-color: #E2E8F0; background-color: #FFFFFF;">
+                <div class="d-flex align-items-center justify-content-center rounded-circle mx-auto mb-3" style="width: 70px; height: 70px; background-color: #F4F7F9; color: #286E8F; font-size: 32px;">
                     <span class="fa fa-qrcode"></span>
                 </div>
-                <h3>QRIS</h3>
-                <p style="margin: 0; font-size: 14px;">Instant QR code generation compatible with OVO, GoPay, ShopeePay, DANA, and mobile banking apps.</p>
+                <h3 style="font-size: 20px; font-weight: 700; color: #1E293B; margin-bottom: 10px;">QRIS</h3>
+                <p style="font-size: 14px; color: #475569; margin: 0;">Instant QR code generation compatible with OVO, GoPay, ShopeePay, DANA, and mobile banking apps.</p>
             </div>
-            <div class="paylabs-card">
-                <div class="paylabs-icon-wrapper">
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3 mb-4">
+            <div class="h-100 p-4 border rounded text-center shadow-sm" style="border-color: #E2E8F0; background-color: #FFFFFF;">
+                <div class="d-flex align-items-center justify-content-center rounded-circle mx-auto mb-3" style="width: 70px; height: 70px; background-color: #F4F7F9; color: #286E8F; font-size: 32px;">
                     <span class="fa fa-university"></span>
                 </div>
-                <h3>Virtual Accounts</h3>
-                <p style="margin: 0; font-size: 14px;">Supports auto-reconcile Virtual Accounts from major banks (BCA, Mandiri, BNI, BRI, BSI, etc).</p>
+                <h3 style="font-size: 20px; font-weight: 700; color: #1E293B; margin-bottom: 10px;">Virtual Accounts</h3>
+                <p style="font-size: 14px; color: #475569; margin: 0;">Supports auto-reconcile Virtual Accounts from major banks (BCA, Mandiri, BNI, BRI, BSI, etc).</p>
             </div>
-            <div class="paylabs-card">
-                <div class="paylabs-icon-wrapper">
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3 mb-4">
+            <div class="h-100 p-4 border rounded text-center shadow-sm" style="border-color: #E2E8F0; background-color: #FFFFFF;">
+                <div class="d-flex align-items-center justify-content-center rounded-circle mx-auto mb-3" style="width: 70px; height: 70px; background-color: #F4F7F9; color: #286E8F; font-size: 32px;">
                     <span class="fa fa-credit-card"></span>
                 </div>
-                <h3>Cards</h3>
-                <p style="margin: 0; font-size: 14px;">Secure credit and debit card processing powered by Visa, Mastercard, and JCB network standards.</p>
+                <h3 style="font-size: 20px; font-weight: 700; color: #1E293B; margin-bottom: 10px;">Cards</h3>
+                <p style="font-size: 14px; color: #475569; margin: 0;">Secure credit and debit card processing powered by Visa, Mastercard, and JCB network standards.</p>
             </div>
-            <div class="paylabs-card">
-                <div class="paylabs-icon-wrapper">
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3 mb-4">
+            <div class="h-100 p-4 border rounded text-center shadow-sm" style="border-color: #E2E8F0; background-color: #FFFFFF;">
+                <div class="d-flex align-items-center justify-content-center rounded-circle mx-auto mb-3" style="width: 70px; height: 70px; background-color: #F4F7F9; color: #286E8F; font-size: 32px;">
                     <span class="fa fa-mobile-phone"></span>
                 </div>
-                <h3>Hosted Checkout</h3>
-                <p style="margin: 0; font-size: 14px;">Paylabs H5 Checkout redirection link for frictionless, single-click customer payments.</p>
+                <h3 style="font-size: 20px; font-weight: 700; color: #1E293B; margin-bottom: 10px;">Hosted Checkout</h3>
+                <p style="font-size: 14px; color: #475569; margin: 0;">Paylabs H5 Checkout redirection link for frictionless, single-click customer payments.</p>
             </div>
         </div>
     </div>
 
     <!-- Core Value Propositions -->
-    <div style="margin-bottom: 60px; background: var(--paylabs-light); padding: 40px; border-radius: var(--radius-lg);">
-        <h2 class="paylabs-section-title">Built for Reliability & Compatibility</h2>
-        <div class="paylabs-grid-2" style="margin-bottom: 30px;">
-            <div style="background: var(--paylabs-white); padding: 25px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
-                <h3 style="color: var(--paylabs-blue); font-size: 20px;"><span class="fa fa-cloud" style="margin-right: 10px;"></span>Odoo Online / SaaS Ready</h3>
-                <p style="margin: 0; font-size: 15px;">
+    <div class="row mb-5 p-4 rounded" style="background-color: #F4F7F9; border-radius: 20px;">
+        <div class="col-12 text-center mb-4">
+            <h2 style="font-size: 28px; font-weight: 700; color: #1E293B;">Built for Reliability & Compatibility</h2>
+            <div style="width: 60px; height: 4px; background: #286E8F; border-radius: 2px; margin: 12px auto 0 auto;"></div>
+        </div>
+        
+        <div class="col-12 col-md-6 mb-4">
+            <div class="h-100 p-4 border rounded bg-white shadow-sm" style="border-color: #E2E8F0;">
+                <h3 style="color: #286E8F; font-size: 20px; font-weight: 700;">
+                    <span class="fa fa-cloud" style="margin-right: 10px;"></span>Odoo Online / SaaS Ready
+                </h3>
+                <p style="font-size: 15px; color: #475569; margin: 0; margin-top: 10px;">
                     100% compliant with Odoo Online cloud policies. Offloads heavy cryptographic signing tasks to an external microservice, 
                     eliminating standard dependencies and library import errors.
                 </p>
             </div>
-            <div style="background: var(--paylabs-white); padding: 25px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
-                <h3 style="color: var(--paylabs-blue); font-size: 20px;"><span class="fa fa-bolt" style="margin-right: 10px;"></span>Fast & Easy Integration</h3>
-                <p style="margin: 0; font-size: 15px;">
+        </div>
+        
+        <div class="col-12 col-md-6 mb-4">
+            <div class="h-100 p-4 border rounded bg-white shadow-sm" style="border-color: #E2E8F0;">
+                <h3 style="color: #286E8F; font-size: 20px; font-weight: 700;">
+                    <span class="fa fa-bolt" style="margin-right: 10px;"></span>Fast & Easy Integration
+                </h3>
+                <p style="font-size: 15px; color: #475569; margin: 0; margin-top: 10px;">
                     Quick setup guide, plug-and-play installation structure, and immediate real-time synchronization between Odoo and Paylabs gateway.
                 </p>
             </div>
         </div>
-        <div style="text-align: center;">
-            <a href="https://docs.paylabs.co.id" target="_blank" class="paylabs-btn paylabs-btn-primary">
+        
+        <div class="col-12 text-center mt-3">
+            <a href="https://docs.paylabs.co.id" target="_blank" class="btn px-4 py-3 shadow-sm" 
+               style="background: linear-gradient(135deg, #286E8F, #1A9EBC); color: #FFFFFF; font-weight: 600; font-size: 16px; border: none; border-radius: 8px;">
                 <span class="fa fa-book" style="margin-right: 8px;"></span>Start Integrating with Paylabs
             </a>
         </div>
     </div>
 
-    <!-- Installation Guide -->
-    <div style="margin-bottom: 60px;">
-        <h2 class="paylabs-section-title">Odoo Online / Cloud Installation Guide</h2>
-        <ul class="paylabs-steps">
-            <li class="paylabs-step-item">
-                <div class="paylabs-step-number">1</div>
-                <div class="paylabs-step-content">
-                    Activate the <b>Paylabs Payment Gateway</b> application directly from the **Odoo Apps Store** with a single click.
+    <!-- Odoo Online Installation Steps -->
+    <div class="row mb-5">
+        <div class="col-12 text-center mb-4">
+            <h2 style="font-size: 28px; font-weight: 700; color: #1E293B;">Odoo Online / Cloud Installation Guide</h2>
+            <div style="width: 60px; height: 4px; background: #286E8F; border-radius: 2px; margin: 12px auto 0 auto;"></div>
+        </div>
+
+        <div class="col-12">
+            <div class="d-flex align-items-start mb-3 p-3 border rounded" style="background-color: #F4F7F9; border-left: 4px solid #286E8F; border-radius: 12px;">
+                <div class="d-flex align-items-center justify-content-center rounded-circle me-3" style="width: 32px; height: 32px; background-color: #286E8F; color: #FFFFFF; font-weight: 700; flex-shrink: 0;">
+                    1
                 </div>
-            </li>
-            <li class="paylabs-step-item">
-                <div class="paylabs-step-number">2</div>
-                <div class="paylabs-step-content">
+                <div style="font-size: 16px; color: #475569;">
+                    Activate the <b>Paylabs Payment Gateway</b> application directly from the <b>Odoo Apps Store</b> with a single click.
+                </div>
+            </div>
+
+            <div class="d-flex align-items-start mb-3 p-3 border rounded" style="background-color: #F4F7F9; border-left: 4px solid #286E8F; border-radius: 12px;">
+                <div class="d-flex align-items-center justify-content-center rounded-circle me-3" style="width: 32px; height: 32px; background-color: #286E8F; color: #FFFFFF; font-weight: 700; flex-shrink: 0;">
+                    2
+                </div>
+                <div style="font-size: 16px; color: #475569;">
                     For Odoo.sh or custom cloud environments, push this repository to your connected GitHub branch to trigger automatic build and deployment.
                 </div>
-            </li>
-            <li class="paylabs-step-item">
-                <div class="paylabs-step-number">3</div>
-                <div class="paylabs-step-content">
+            </div>
+
+            <div class="d-flex align-items-start mb-3 p-3 border rounded" style="background-color: #F4F7F9; border-left: 4px solid #286E8F; border-radius: 12px;">
+                <div class="d-flex align-items-center justify-content-center rounded-circle me-3" style="width: 32px; height: 32px; background-color: #286E8F; color: #FFFFFF; font-weight: 700; flex-shrink: 0;">
+                    3
+                </div>
+                <div style="font-size: 16px; color: #475569;">
                     Go to <b>Invoicing/Accounting</b> -> <b>Configuration</b> -> <b>Payment Providers</b> -> <b>Paylabs</b>.
                 </div>
-            </li>
-            <li class="paylabs-step-item">
-                <div class="paylabs-step-number">4</div>
-                <div class="paylabs-step-content">
+            </div>
+
+            <div class="d-flex align-items-start mb-3 p-3 border rounded" style="background-color: #F4F7F9; border-left: 4px solid #286E8F; border-radius: 12px;">
+                <div class="d-flex align-items-center justify-content-center rounded-circle me-3" style="width: 32px; height: 32px; background-color: #286E8F; color: #FFFFFF; font-weight: 700; flex-shrink: 0;">
+                    4
+                </div>
+                <div style="font-size: 16px; color: #475569;">
                     Configure your Paylabs credentials and paste your live <b>Signature Service URL</b> (e.g. <code>https://www.anakrantau.my.id/</code>) to complete the secure integration.
                 </div>
-            </li>
-        </ul>
+            </div>
+        </div>
     </div>
 
     <!-- Contact & Footer Support -->
-    <div style="border-top: 1px solid var(--paylabs-border); padding-top: 40px; text-align: center;">
-        <h2 class="paylabs-section-title" style="margin-bottom: 15px;">Need Help?</h2>
-        <p style="font-size: 16px; margin-bottom: 30px;">
-            Our responsive 24/7 Paylabs Care team is here to assist you.
-        </p>
-        <div class="paylabs-grid-2" style="max-width: 600px; margin: 0 auto;">
-            <div class="paylabs-card" style="padding: 20px;">
-                <span class="fa fa-envelope fa-2x" style="color: var(--paylabs-blue); margin-bottom: 10px;"></span>
-                <h4 style="margin-bottom: 5px;">Email Support</h4>
-                <a href="mailto:cs@paylabs.co.id">cs@paylabs.co.id</a>
+    <div class="row pt-4 text-center" style="border-top: 1px solid #E2E8F0;">
+        <div class="col-12 mb-3">
+            <h2 style="font-size: 28px; font-weight: 700; color: #1E293B;">Need Help?</h2>
+            <p style="font-size: 16px; color: #475569; margin: 0; margin-top: 10px;">
+                Our responsive 24/7 Paylabs Care team is here to assist you.
+            </p>
+        </div>
+        
+        <div class="col-12 col-md-6 mb-3 mb-md-0">
+            <div class="p-3 border rounded bg-white shadow-sm" style="border-color: #E2E8F0;">
+                <span class="fa fa-envelope fa-2x" style="color: #286E8F; margin-bottom: 10px; display: block;"></span>
+                <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 5px; color: #1E293B;">Email Support</h4>
+                <a href="mailto:cs@paylabs.co.id" style="color: #286E8F; text-decoration: none; font-weight: 600;">cs@paylabs.co.id</a>
             </div>
-            <div class="paylabs-card" style="padding: 20px;">
-                <span class="fa fa-globe fa-2x" style="color: var(--paylabs-blue); margin-bottom: 10px;"></span>
-                <h4 style="margin-bottom: 5px;">Official Website</h4>
-                <a href="https://paylabs.co.id" target="_blank">paylabs.co.id</a>
+        </div>
+        
+        <div class="col-12 col-md-6">
+            <div class="p-3 border rounded bg-white shadow-sm" style="border-color: #E2E8F0;">
+                <span class="fa fa-globe fa-2x" style="color: #286E8F; margin-bottom: 10px; display: block;"></span>
+                <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 5px; color: #1E293B;">Official Website</h4>
+                <a href="https://paylabs.co.id" target="_blank" style="color: #286E8F; text-decoration: none; font-weight: 600;">paylabs.co.id</a>
             </div>
         </div>
     </div>
